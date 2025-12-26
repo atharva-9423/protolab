@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Education Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Admin Panel</h2>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-item" data-section="videos">
+                    <i class="fas fa-video"></i> Video Lectures
+                </button>
+                <button class="nav-item" data-section="notes">
+                    <i class="fas fa-sticky-note"></i> Study Notes
+                </button>
+                <button class="nav-item" data-section="sessions">
+                    <i class="fas fa-calendar-check"></i> Live Sessions
+                </button>
+                <button class="nav-item" data-section="homework">
+                    <i class="fas fa-tasks"></i> Homework
+                </button>
+                <button class="nav-item" data-section="tests">
+                    <i class="fas fa-file-alt"></i> Tests
+                </button>
+                <button class="nav-item" data-section="doubts">
+                    <i class="fas fa-question-circle"></i> Doubts
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section class="content-section active" id="dashboard-section">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon videos">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Video Lectures</h3>
+                                <p class="stat-number" id="videoCount">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon notes">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Study Notes</h3>
+                                <p class="stat-number" id="noteCount">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon sessions">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Live Sessions</h3>
+                                <p class="stat-number" id="sessionCount">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon homework">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Homework</h3>
+                                <p class="stat-number" id="homeworkCount">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon tests">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Tests</h3>
+                                <p class="stat-number" id="testCount">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon doubts">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Doubts</h3>
+                                <p class="stat-number" id="doubtCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list" id="activityList">
+                            <p class="empty-state">No recent activity</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Video Lectures Section -->
+                <section class="content-section" id="videos-section">
+                    <div class="section-header">
+                        <h2>Video Lectures Management</h2>
+                        <button class="btn-primary" id="addVideoBtn">
+                            <i class="fas fa-plus"></i> Add Video
+                        </button>
+                    </div>
+
+                    <!-- Add Video Form -->
+                    <div class="form-container" id="videoFormContainer" style="display: none;">
+                        <form id="videoForm">
+                            <div class="form-group">
+                                <label for="videoTitle">Video Title</label>
+                                <input type="text" id="videoTitle" placeholder="Enter video title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="videoDescription">Description</label>
+                                <textarea id="videoDescription" placeholder="Enter description" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="videoUrl">Video URL</label>
+                                <input type="url" id="videoUrl" placeholder="Enter video URL or upload file" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="videoDuration">Duration (minutes)</label>
+                                <input type="number" id="videoDuration" placeholder="Enter duration" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="videoCategory">Category</label>
+                                <input type="text" id="videoCategory" placeholder="E.g., Mathematics, Science">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Video</button>
+                                <button type="button" class="btn-secondary" id="cancelVideoBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Videos List -->
+                    <div class="items-grid" id="videosList">
+                        <p class="empty-state">No videos uploaded yet</p>
+                    </div>
+                </section>
+
+                <!-- Study Notes Section -->
+                <section class="content-section" id="notes-section">
+                    <div class="section-header">
+                        <h2>Study Notes Management</h2>
+                        <button class="btn-primary" id="addNoteBtn">
+                            <i class="fas fa-plus"></i> Add Notes
+                        </button>
+                    </div>
+
+                    <!-- Add Notes Form -->
+                    <div class="form-container" id="noteFormContainer" style="display: none;">
+                        <form id="noteForm">
+                            <div class="form-group">
+                                <label for="noteTitle">Notes Title</label>
+                                <input type="text" id="noteTitle" placeholder="Enter notes title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="noteContent">Content</label>
+                                <textarea id="noteContent" placeholder="Enter your notes content" rows="6"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="noteCategory">Subject/Category</label>
+                                <input type="text" id="noteCategory" placeholder="E.g., Chapter 5: Algebra">
+                            </div>
+                            <div class="form-group">
+                                <label for="noteFile">Upload PDF/Document</label>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.txt">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Notes</button>
+                                <button type="button" class="btn-secondary" id="cancelNoteBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Notes List -->
+                    <div class="items-grid" id="notesList">
+                        <p class="empty-state">No notes uploaded yet</p>
+                    </div>
+                </section>
+
+                <!-- Live Sessions Section -->
+                <section class="content-section" id="sessions-section">
+                    <div class="section-header">
+                        <h2>Live Sessions Management</h2>
+                        <button class="btn-primary" id="addSessionBtn">
+                            <i class="fas fa-plus"></i> Schedule Session
+                        </button>
+                    </div>
+
+                    <!-- Add Session Form -->
+                    <div class="form-container" id="sessionFormContainer" style="display: none;">
+                        <form id="sessionForm">
+                            <div class="form-group">
+                                <label for="sessionTitle">Session Title</label>
+                                <input type="text" id="sessionTitle" placeholder="Enter session title" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sessionDate">Date</label>
+                                    <input type="date" id="sessionDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sessionTime">Time</label>
+                                    <input type="time" id="sessionTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionDuration">Duration (minutes)</label>
+                                <input type="number" id="sessionDuration" placeholder="Enter duration" min="30" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionLink">Meeting Link</label>
+                                <input type="url" id="sessionLink" placeholder="Zoom/Google Meet link">
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionDescription">Description</label>
+                                <textarea id="sessionDescription" placeholder="Session agenda and details" rows="4"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Schedule Session</button>
+                                <button type="button" class="btn-secondary" id="cancelSessionBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sessions List -->
+                    <div class="items-grid" id="sessionsList">
+                        <p class="empty-state">No sessions scheduled yet</p>
+                    </div>
+                </section>
+
+                <!-- Homework Section -->
+                <section class="content-section" id="homework-section">
+                    <div class="section-header">
+                        <h2>Homework Management</h2>
+                        <button class="btn-primary" id="addHomeworkBtn">
+                            <i class="fas fa-plus"></i> Assign Homework
+                        </button>
+                    </div>
+
+                    <!-- Add Homework Form -->
+                    <div class="form-container" id="homeworkFormContainer" style="display: none;">
+                        <form id="homeworkForm">
+                            <div class="form-group">
+                                <label for="homeworkTitle">Homework Title</label>
+                                <input type="text" id="homeworkTitle" placeholder="Enter homework title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="homeworkDescription">Description</label>
+                                <textarea id="homeworkDescription" placeholder="Homework details and instructions" rows="4"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="homeworkDueDate">Due Date</label>
+                                    <input type="date" id="homeworkDueDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="homeworkPoints">Points</label>
+                                    <input type="number" id="homeworkPoints" placeholder="Total points" min="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="homeworkFile">Upload Files</label>
+                                <input type="file" id="homeworkFile" multiple accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Assign Homework</button>
+                                <button type="button" class="btn-secondary" id="cancelHomeworkBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Homework List -->
+                    <div class="items-grid" id="homeworkList">
+                        <p class="empty-state">No homework assigned yet</p>
+                    </div>
+                </section>
+
+                <!-- Tests Section -->
+                <section class="content-section" id="tests-section">
+                    <div class="section-header">
+                        <h2>Tests Management</h2>
+                        <button class="btn-primary" id="addTestBtn">
+                            <i class="fas fa-plus"></i> Create Test
+                        </button>
+                    </div>
+
+                    <!-- Add Test Form -->
+                    <div class="form-container" id="testFormContainer" style="display: none;">
+                        <form id="testForm">
+                            <div class="form-group">
+                                <label for="testTitle">Test Title</label>
+                                <input type="text" id="testTitle" placeholder="Enter test title" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="testDate">Test Date</label>
+                                    <input type="date" id="testDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="testTime">Start Time</label>
+                                    <input type="time" id="testTime" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="testDuration">Duration (minutes)</label>
+                                    <input type="number" id="testDuration" placeholder="Duration" min="15" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="testTotalQuestions">Total Questions</label>
+                                    <input type="number" id="testTotalQuestions" placeholder="Number of questions" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="testTotalMarks">Total Marks</label>
+                                <input type="number" id="testTotalMarks" placeholder="Total marks" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="testSyllabus">Syllabus/Topics Covered</label>
+                                <textarea id="testSyllabus" placeholder="List topics covered in test" rows="4"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Create Test</button>
+                                <button type="button" class="btn-secondary" id="cancelTestBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tests List -->
+                    <div class="items-grid" id="testsList">
+                        <p class="empty-state">No tests created yet</p>
+                    </div>
+                </section>
+
+                <!-- Doubts Section -->
+                <section class="content-section" id="doubts-section">
+                    <div class="section-header">
+                        <h2>Doubts & Questions Management</h2>
+                    </div>
+
+                    <!-- Doubts Filter -->
+                    <div class="filter-container">
+                        <select id="doubtFilter" class="filter-select">
+                            <option value="all">All Doubts</option>
+                            <option value="pending">Pending Resolution</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <!-- Doubts List -->
+                    <div class="doubts-container" id="doubtsList">
+                        <p class="empty-state">No doubts raised yet</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for editing items -->
+    <div class="modal" id="editModal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <h2 id="modalTitle">Edit Item</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal for item details -->
+    <div class="modal" id="detailsModal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="detailsCloseBtn">&times;</button>
+            <div id="detailsBody"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
